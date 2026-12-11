@@ -37,7 +37,9 @@ ONDEWO_VTSI_VERSION=9.7.0
 
 # Submodule pins - `make checkout_defined_submodule_versions` checks out exactly these.
 # Pin the API to `tags/<api version>` before cutting a release; a branch is for development only.
-ONDEWO_VTSI_API_GIT_BRANCH=tags/9.7.0
+# Development pin (OND235-255): ondewo-vtsi-api feature/OND236-120-barge-in-cancel at 105fb255, which carries
+# TranscribeRequestConfig.silero = 13. Back to tags/<version> at release.
+ONDEWO_VTSI_API_GIT_BRANCH=105fb25529167cffa056da8d9dd5779f1f91d06c
 # The compiler has to be 5.15.4 or newer: 5.15.4 pre-warms tonic tls-native-roots, which
 # src/channel.rs needs, and an image older than 5.15.2 builds its crate without the README.md
 # that Cargo.toml's `readme` names (generate_ondewo_protos stages it).
