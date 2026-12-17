@@ -45,6 +45,7 @@ fn sample_project() -> vtsi::VtsiProject {
                     "/etc/asterisk".to_string(),
                 ),
             ),
+            ..Default::default()
         }),
         vtsi_project_status: vtsi::VtsiProjectStatus::Deployed as i32,
         created_by: "office@ondewo.com".to_string(),
@@ -195,6 +196,7 @@ fn an_explicit_presence_field_distinguishes_unset_from_zero() {
 fn decoding_skips_an_unknown_field() {
     let mut bytes = vtsi::DeleteVtsiProjectRequest {
         name: "projects/p".to_string(),
+        ..Default::default()
     }
     .encode_to_vec();
     // tag 999, wire type 0 (varint), value 1
@@ -261,6 +263,7 @@ fn a_non_zero_enum_value_round_trips() {
         name: "projects/p".to_string(),
         vtsi_project_view: vtsi::VtsiProjectView::Minimum as i32,
         field_mask: None,
+        ..Default::default()
     };
 
     let parsed = vtsi::GetVtsiProjectRequest::decode(request.encode_to_vec().as_slice()).unwrap();
@@ -283,6 +286,7 @@ fn a_nested_and_repeated_message_round_trips() {
             },
         ],
         next_page_token: "current_index-1--page_size-20".to_string(),
+        ..Default::default()
     };
 
     let parsed =
@@ -303,9 +307,11 @@ fn a_map_field_round_trips() {
     let config = vtsi::SipCallerConfig {
         sip_base_config: Some(vtsi::SipBaseConfig {
             sip_sim_version: "1.2.3".to_string(),
+            ..Default::default()
         }),
         callee_id: "+43123456789".to_string(),
         sip_headers,
+        ..Default::default()
     };
 
     let parsed = vtsi::SipCallerConfig::decode(config.encode_to_vec().as_slice()).unwrap();
@@ -330,6 +336,7 @@ fn messages_of_every_generated_package_are_reachable() {
         text: Some(nlu::TextInput {
             text: "where is the exit?".to_string(),
             language_code: "en".to_string(),
+            ..Default::default()
         }),
         max_num_answers: 3,
         threshold_overall: 0.75,
@@ -345,6 +352,7 @@ fn messages_of_every_generated_package_are_reachable() {
     let start_call = sip::SipStartCallRequest {
         callee_id: "+43123456789".to_string(),
         headers,
+        ..Default::default()
     };
     assert_eq!(
         sip::SipStartCallRequest::decode(start_call.encode_to_vec().as_slice()).unwrap(),
@@ -366,6 +374,7 @@ fn messages_of_every_generated_package_are_reachable() {
     let normalize = t2s::NormalizeTextRequest {
         t2s_pipeline_id: "t2s-pipeline-1".to_string(),
         text: "10 EUR".to_string(),
+        ..Default::default()
     };
     assert_eq!(
         t2s::NormalizeTextRequest::decode(normalize.encode_to_vec().as_slice()).unwrap(),

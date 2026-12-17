@@ -107,6 +107,7 @@ impl Projects for FakeProjects {
                 ..project
             }),
             error_message: String::new(),
+            ..Default::default()
         }))
     }
 
@@ -143,6 +144,7 @@ impl Projects for FakeProjects {
             name: project.name.clone(),
             error_message: String::new(),
             vtsi_project: Some(project),
+            ..Default::default()
         }))
     }
 
@@ -154,6 +156,7 @@ impl Projects for FakeProjects {
         Ok(Response::new(vtsi::DeleteVtsiProjectResponse {
             name: request.into_inner().name,
             error_message: String::new(),
+            ..Default::default()
         }))
     }
 
@@ -165,6 +168,7 @@ impl Projects for FakeProjects {
         Ok(Response::new(vtsi::DeployVtsiProjectResponse {
             name: request.into_inner().name,
             error_message: String::new(),
+            ..Default::default()
         }))
     }
 
@@ -176,6 +180,7 @@ impl Projects for FakeProjects {
         Ok(Response::new(vtsi::UndeployVtsiProjectResponse {
             name: request.into_inner().name,
             error_message: String::new(),
+            ..Default::default()
         }))
     }
 
@@ -198,6 +203,7 @@ impl Projects for FakeProjects {
                 ..Default::default()
             }],
             next_page_token: "current_index-1--page_size-20".to_string(),
+            ..Default::default()
         }))
     }
 }
@@ -304,6 +310,7 @@ async fn a_server_error_reaches_the_client_as_its_status() {
             name: MISSING_PROJECT.to_string(),
             vtsi_project_view: vtsi::VtsiProjectView::Full as i32,
             field_mask: None,
+            ..Default::default()
         })
         .await
         .expect_err("GetVtsiProject must report the missing project");
@@ -342,6 +349,7 @@ async fn every_declared_service_method_exists_and_is_routable() {
             name: "projects/p".to_string(),
             vtsi_project_view: vtsi::VtsiProjectView::Minimum as i32,
             field_mask: None,
+            ..Default::default()
         })
         .await
         .expect("GetVtsiProject");
@@ -351,24 +359,28 @@ async fn every_declared_service_method_exists_and_is_routable() {
             update_mask: None,
             field_mask: None,
             validate_only: false,
+            ..Default::default()
         })
         .await
         .expect("UpdateVtsiProject");
     client
         .deploy_vtsi_project(vtsi::DeployVtsiProjectRequest {
             name: "projects/p".to_string(),
+            ..Default::default()
         })
         .await
         .expect("DeployVtsiProject");
     client
         .undeploy_vtsi_project(vtsi::UndeployVtsiProjectRequest {
             name: "projects/p".to_string(),
+            ..Default::default()
         })
         .await
         .expect("UndeployVtsiProject");
     client
         .delete_vtsi_project(vtsi::DeleteVtsiProjectRequest {
             name: "projects/p".to_string(),
+            ..Default::default()
         })
         .await
         .expect("DeleteVtsiProject");
@@ -448,6 +460,7 @@ async fn a_call_to_an_unreachable_target_fails_as_a_status() {
             name: "projects/p".to_string(),
             vtsi_project_view: vtsi::VtsiProjectView::Full as i32,
             field_mask: None,
+            ..Default::default()
         })
         .await
         .expect_err("nothing listens on port 1");
